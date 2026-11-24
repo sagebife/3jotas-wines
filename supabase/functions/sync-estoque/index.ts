@@ -65,7 +65,7 @@ serve(async (_req) => {
           semEstoqueMax
         )
 
-        let brlFinal: number | null = null
+        let brlFinal = 0
         if (
           precoBrlRaw !== null &&
           precoBrlRaw !== undefined &&
@@ -82,18 +82,20 @@ serve(async (_req) => {
           brlFinal = Number(((Number(precoArsRaw) / TAXA_ARS_POR_BRL) * MULTIPLICADOR_BRL).toFixed(2))
         }
 
+        const arsFinal =
+          precoArsRaw !== null &&
+          precoArsRaw !== undefined &&
+          !Number.isNaN(Number(precoArsRaw)) &&
+          Number(precoArsRaw) > 0
+            ? Number((Number(precoArsRaw) * MULTIPLICADOR_ARS).toFixed(2))
+            : 0
+
         const payload: Record<string, unknown> = {
           bodega: nomeBodega,
           nome: nomeDoVinho,
           ativo: emEstoque,
-        }
-
-        if (brlFinal !== null) {
-          payload.brl = brlFinal
-        }
-
-        if (precoArsRaw !== null && precoArsRaw !== undefined && !Number.isNaN(Number(precoArsRaw))) {
-          payload.ars = Number((Number(precoArsRaw) * MULTIPLICADOR_ARS).toFixed(2))
+          brl: brlFinal,
+          ars: arsFinal,
         }
 
         const imgUrl = resolverImagem(vinho.foto)

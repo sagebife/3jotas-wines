@@ -1065,6 +1065,11 @@
           : catalogoVinhos.filter(
               (v) => v.bodega === nomeBodega && !v.altaGama,
             );
+            vinhos.sort((a, b) => {
+  const dispA = (a.ativo !== false && a.emEstoque !== false && Number(a.brl ?? 0) > 0) ? 1 : 0;
+  const dispB = (b.ativo !== false && b.emEstoque !== false && Number(b.brl ?? 0) > 0) ? 1 : 0;
+  return dispB - dispA;
+});
 
         let html = "";
         vinhos.forEach((v) => {
