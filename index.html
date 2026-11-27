@@ -1,3 +1,4 @@
+<!doctype html>
 <html lang="pt-BR" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
@@ -5,6 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="logo.png" />
     <title>3J's Wines - Buenos Aires</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -105,7 +107,7 @@
     <!-- TELA 2: COMO FUNCIONA (Onboarding) -->
     <div
       id="view-explicacao"
-      class="hidden w-full h-[100vh] flex flex-col justify-between py-6 px-6 text-center relative overflow-hidden bg-marfim"
+      class="hidden w-full h-[100vh] flex-col justify-between py-6 px-6 text-center relative overflow-hidden bg-marfim"
       style="height: 100vh; height: 100dvh"
     >
       <!-- Topo: Botão Voltar -->
@@ -469,7 +471,7 @@
       </section>
     </div>
 
-   <!-- BARRA DO CARRINHO (CARRINHO FLUTUANTE) -->
+    <!-- BARRA DO CARRINHO (CARRINHO FLUTUANTE) -->
     <div
       id="cart-bar"
       class="fixed bottom-10 left-0 w-full bg-[#3d2c23] border-t border-b border-[#2b1f18] z-[85] transition-transform duration-500 hidden shadow-[0_-10px_30px_rgba(0,0,0,0.3)]"
@@ -496,7 +498,7 @@
         </label>
         <button
           onclick="esvaziarCarrinho()"
-          class="text-gray-400 hover:text-white text-[9px] md:text-xs uppercase tracking-widest border border-gray-600 hover:border-gray-400 rounded-sm px-3 py-1 transition-all"
+          class="text-gray-400 hover:text-white text-[9px] md:text-xs uppercase tracking-widest border border-gray-600 hover:border-gray-400 rounded-sm px-3 py-1 transition-all cursor-pointer"
         >
           ✕ Limpar
         </button>
@@ -513,16 +515,13 @@
           >
             Sua Seleção (<span id="cart-count">0</span>)
           </p>
-          <!-- Este ID está isolado para o JavaScript não destruir o resto -->
           <div
             id="cart-message"
             class="text-marfim text-sm md:text-base leading-tight min-h-[36px] flex flex-col justify-center"
-          >
-            <!-- JavaScript injeta totais aqui -->
-          </div>
+          ></div>
         </div>
 
-        <!-- Bloco 2: Aviso Pix Elegante (AGORA VISÍVEL NO TELEMÓVEL) -->
+        <!-- Bloco 2: Aviso Pix Elegante -->
         <div
           class="flex flex-col items-center justify-center opacity-90 px-2 md:px-6 border-l border-r border-white/10 h-10 mx-1 md:mx-0"
         >
@@ -554,20 +553,7 @@
           <button
             id="btn-checkout"
             onclick="enviarWhatsApp()"
-            class="bg-marfim text-escuro hover:bg-[#32bcad] hover:text-white px-6 py-3 md:px-8 md:py-3.5 rounded-sm font-bold text-xs md:text-sm uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] whitespace-nowrap"
-          >
-            Finalizar
-          </button>
-        </div>
-      </div>
-    </div>
-
-        <!-- Bloco 3: Botão Finalizar -->
-        <div class="flex-shrink-0 flex items-center">
-          <button
-            id="btn-checkout"
-            onclick="enviarWhatsApp()"
-            class="bg-marfim text-escuro hover:bg-[#32bcad] hover:text-white px-6 py-3 md:px-8 md:py-3.5 rounded-sm font-bold text-xs md:text-sm uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] whitespace-nowrap"
+            class="bg-marfim text-escuro hover:bg-[#32bcad] hover:text-white px-6 py-3 md:px-8 md:py-3.5 rounded-sm font-bold text-xs md:text-sm uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] whitespace-nowrap cursor-pointer"
           >
             Finalizar
           </button>
@@ -683,7 +669,6 @@
       <div
         class="max-w-md w-full bg-white border border-gray-200 rounded-sm p-6 flex flex-col items-center text-center shadow-lg relative my-auto"
       >
-        <!-- Botão Fechar / Voltar interno -->
         <button
           onclick="fecharDetalheVinho()"
           class="absolute top-4 right-4 text-gray-400 hover:text-escuro font-bold text-xs uppercase tracking-widest cursor-pointer p-2"
@@ -697,7 +682,11 @@
         >
           <img
             id="detalhe-img"
-            src=""
+            src="logo.png"
+            onerror="
+              this.onerror = null;
+              this.src = 'logo.png';
+            "
             alt="Vinho Detalhe"
             class="w-full h-full object-contain"
           />
@@ -724,7 +713,6 @@
             class="font-sans font-medium text-escuro text-xl price-tag"
           ></p>
 
-          <!-- Seletor de Quantidade Direto no Pop-up -->
           <div
             class="flex items-center gap-4 bg-cinza/40 px-4 py-2 rounded-sm border border-gray-200"
           >
@@ -749,7 +737,8 @@
         </div>
       </div>
     </div>
-    <!-- SCRIPTS MÁGICOS -->
+
+    <!-- SCRIPTS -->
     <script>
       const SUPABASE_URL = "https://ucskyvrgekotxxkwtyps.supabase.co";
       const SUPABASE_ANON_KEY =
@@ -760,11 +749,83 @@
         SUPABASE_ANON_KEY,
       );
 
+      const COMBOS_INFO = {
+        combo_lujan: {
+          nome: "Combo Ícones de Luján",
+          brl: 390.0,
+          ars: 105000.0,
+        },
+        combo_terroir: {
+          nome: "Combo Terroir & Elegância",
+          brl: 480.0,
+          ars: 130000.0,
+        },
+        combo_completo: {
+          nome: "Combo Adega Completa 3J's",
+          brl: 420.0,
+          ars: 115000.0,
+        },
+      };
+
+      const FALLBACK_IMG = "logo.png";
+
       let catalogoVinhos = [];
       let currentCurrency = "BRL";
       let cartState = {};
       let totalGarrafas = 0;
       let paginaAnterior = "";
+
+      function obterImagemSegura(url) {
+        if (
+          !url ||
+          String(url).trim() === "" ||
+          String(url).toLowerCase() === "null"
+        ) {
+          return FALLBACK_IMG;
+        }
+        return url;
+      }
+
+      function ordenarPorDisponibilidade(lista) {
+        return lista.sort((a, b) => {
+          const dispA =
+            a.ativo !== false && a.emEstoque !== false && Number(a.brl ?? 0) > 0
+              ? 1
+              : 0;
+          const dispB =
+            b.ativo !== false && b.emEstoque !== false && Number(b.brl ?? 0) > 0
+              ? 1
+              : 0;
+          return dispB - dispA;
+        });
+      }
+
+      function obterTextoHarmonizacao(vinho) {
+        const nomeMaiusculo = (vinho.nome || "").toUpperCase();
+        if (nomeMaiusculo.includes("MALBEC")) {
+          return "🥩 Ideal para Parrilla e carnes vermelhas";
+        } else if (nomeMaiusculo.includes("CABERNET FRANC")) {
+          return "🍷 Ótimo com carnes magras e risotos";
+        } else if (nomeMaiusculo.includes("CABERNET SAUVIGNON")) {
+          return "🧀 Perfeito para carnes gordurosas e queijos fortes";
+        } else if (nomeMaiusculo.includes("MERLOT")) {
+          return "🍝 Excelente com massas recheadas e aves brancas";
+        } else if (nomeMaiusculo.includes("SYRAH")) {
+          return "🥓 Acompanha bem churrasco e embutidos";
+        } else if (nomeMaiusculo.includes("PINOT NOIR")) {
+          return "🍣 Harmoniza com salmão e pratos com cogumelos";
+        } else if (
+          nomeMaiusculo.includes("TORRONTÉS") ||
+          nomeMaiusculo.includes("TORRONTES")
+        ) {
+          return "🥟 Ideal para empanadas picantes e comida asiática";
+        } else if (nomeMaiusculo.includes("CHARDONNAY")) {
+          return "🍤 Ótimo com peixes encorpados e molhos brancos";
+        } else if (vinho.harmonizacao) {
+          return vinho.harmonizacao;
+        }
+        return "";
+      }
 
       async function carregarCatalogo() {
         const btnEntrar = document.getElementById("btn-entrar");
@@ -781,9 +842,9 @@
             bodega: v.bodega,
             nome: v.nome,
             harmonizacao: v.harmonizacao,
-            img: v.img_url,
-            brl: parseFloat(v.brl),
-            ars: parseFloat(v.ars),
+            img: obterImagemSegura(v.img_url),
+            brl: parseFloat(v.brl) || 0,
+            ars: parseFloat(v.ars) || 0,
             altaGama: v.alta_gama,
             ativo: v.ativo,
           }));
@@ -798,7 +859,8 @@
       }
 
       window.onload = () => {
-        document.getElementById("btn-entrar").disabled = true;
+        const btnEntrar = document.getElementById("btn-entrar");
+        if (btnEntrar) btnEntrar.disabled = true;
         carregarCatalogo();
       };
 
@@ -827,126 +889,91 @@
 
       function abrirSplash() {
         esconderTudo();
-        document.getElementById("view-splash").classList.remove("hidden");
-        document.getElementById("view-splash").classList.add("flex");
+        const splash = document.getElementById("view-splash");
+        splash.classList.remove("hidden");
+        splash.classList.add("flex");
       }
 
       function abrirExplicacao() {
         window.scrollTo(0, 0);
         esconderTudo();
-        document.getElementById("view-explicacao").classList.remove("hidden");
-        document.getElementById("view-explicacao").classList.add("flex");
+        const explicacao = document.getElementById("view-explicacao");
+        explicacao.classList.remove("hidden");
+        explicacao.classList.add("flex");
       }
 
       function abrirMenuBodegas() {
         window.scrollTo(0, 0);
         esconderTudo();
         document.getElementById("view-menu-bodegas").classList.remove("hidden");
+        if (totalGarrafas > 0) {
+          document.getElementById("cart-bar").classList.remove("hidden");
+        }
 
-        // CORREÇÃO: Usando o novo ID com verificação de segurança
         const inputBusca = document.getElementById("inputBuscaGlobal");
         if (inputBusca) inputBusca.value = "";
 
         renderGridBodegas();
       }
 
-      // NOVA FUNÇÃO: BUSCA GLOBAL MÁGICA
-      function buscarGlobal(termo) {
-        // Remove acentos e formata para minúsculas
-        const termoFormatado = termo
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .trim();
-        const container = document.getElementById("grid-bodegas");
+      function abrirGuiaHarmonizacao() {
+        const viewGuia = document.getElementById("view-guia-harmonizacao");
+        if (viewGuia) {
+          viewGuia.classList.remove("hidden");
+          viewGuia.classList.add("flex");
+        }
+      }
 
-        // Se o input estiver vazio, volta a mostrar a grade de bodegas normal
-        if (termoFormatado === "") {
-          renderGridBodegas();
-          return;
+      function fecharGuiaHarmonizacao() {
+        const guia = document.getElementById("view-guia-harmonizacao");
+        if (guia) {
+          guia.classList.remove("flex");
+          guia.classList.add("hidden");
         }
 
-        // Filtra o catálogo inteiro por nome do vinho, uva ou nome da bodega
-        const vinhosFiltrados = catalogoVinhos.filter((v) => {
-          const nome = (v.nome || "")
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "");
-          const uva = (v.uva || "")
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "");
-          const bodega = (v.bodega || "")
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "");
-          return (
-            nome.includes(termoFormatado) ||
-            uva.includes(termoFormatado) ||
-            bodega.includes(termoFormatado)
-          );
+        const algumaTelaVisivel = [
+          "view-splash",
+          "view-explicacao",
+          "view-menu-bodegas",
+          "view-loja",
+        ].some((id) => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains("hidden");
         });
 
-        // Truque de Mestre: Usar as colunas da grade para expandir a lista de vinhos
-        let html = `<div class="col-span-2 md:col-span-4 w-full flex flex-col gap-0">`;
+        if (!algumaTelaVisivel) {
+          abrirExplicacao();
+        }
+      }
 
-        if (vinhosFiltrados.length === 0) {
-          html += `<p class="text-center text-gray-500 text-sm mt-8 pb-10">Nenhum vinho encontrado para "${termo}".</p>`;
-        } else {
-          // Desenha os cartões dos vinhos encontrados
-          vinhosFiltrados.forEach((v) => {
-            let qty = cartState[v.id] || 0;
-            let subtituloBodega = `<p class="text-[10px] font-semibold text-dourado uppercase tracking-widest">${v.bodega}</p>`;
+      function gerarCardVinhoHTML(v, mostrarBodega, fundoMarfim = false) {
+        const qty = cartState[v.id] || 0;
+        const subtituloBodega = mostrarBodega
+          ? `<p class="text-[10px] font-semibold text-dourado uppercase tracking-widest">${v.bodega}</p>`
+          : "";
 
-            let nomeMaiusculo = v.nome.toUpperCase();
-            let textoHarmonizacao = "";
+        const textoHarmonizacao = obterTextoHarmonizacao(v);
+        const tagHarmonizacao = textoHarmonizacao
+          ? `<p class="text-[11px] italic text-gray-500 mt-1 font-light tracking-wide">${textoHarmonizacao}</p>`
+          : "";
 
-            if (nomeMaiusculo.includes("MALBEC")) {
-              textoHarmonizacao = "🥩 Ideal para Parrilla e carnes vermelhas";
-            } else if (nomeMaiusculo.includes("CABERNET FRANC")) {
-              textoHarmonizacao = "🍷 Ótimo com carnes magras e risotos";
-            } else if (nomeMaiusculo.includes("CABERNET SAUVIGNON")) {
-              textoHarmonizacao =
-                "🧀 Perfeito para carnes gordurosas e queijos fortes";
-            } else if (nomeMaiusculo.includes("MERLOT")) {
-              textoHarmonizacao =
-                "🍝 Excelente com massas recheadas e aves brancas";
-            } else if (nomeMaiusculo.includes("SYRAH")) {
-              textoHarmonizacao = "🥓 Acompanha bem churrasco e embutidos";
-            } else if (nomeMaiusculo.includes("PINOT NOIR")) {
-              textoHarmonizacao =
-                "🍣 Harmoniza com salmão e pratos com cogumelos";
-            } else if (
-              nomeMaiusculo.includes("TORRONTÉS") ||
-              nomeMaiusculo.includes("TORRONTES")
-            ) {
-              textoHarmonizacao =
-                "🥟 Ideal para empanadas picantes e comida asiática";
-            } else if (nomeMaiusculo.includes("CHARDONNAY")) {
-              textoHarmonizacao =
-                "🍤 Ótimo com peixes encorpados e molhos brancos";
-            } else if (v.harmonizacao) {
-              textoHarmonizacao = v.harmonizacao;
-            }
-
-            let tagHarmonizacao = textoHarmonizacao
-              ? `<p class="text-[11px] italic text-gray-500 mt-1 font-light tracking-wide">${textoHarmonizacao}</p>`
-              : "";
-
-            let controleEstoque =
-              v.ativo !== false
-                ? `
+        const disponivel = v.ativo !== false && Number(v.brl ?? 0) > 0;
+        const controleEstoque = disponivel
+          ? `
             <div class="flex items-center gap-3 md:gap-4">
               <button onclick="updateQty('${v.id}', -1)" class="text-gray-400 hover:text-bordo font-light text-xl transition-colors cursor-pointer">−</button>
               <span id="qty-${v.id}" class="text-sm md:text-base font-semibold w-4 text-center text-escuro">${qty}</span>
               <button onclick="updateQty('${v.id}', 1)" class="text-gray-400 hover:text-bordo font-light text-xl transition-colors cursor-pointer">+</button>
             </div>`
-                : `<span class="text-xs font-semibold text-red-700 uppercase tracking-wider">Sin stock</span>`;
+          : `<span class="text-xs font-semibold text-red-700 uppercase tracking-wider">Sin stock</span>`;
 
-            html += `
-          <div class="wine-card flex gap-4 md:gap-6 py-4 border-b border-gray-200/50 group bg-marfim">
+        const imgSrc = obterImagemSegura(v.img);
+        const bgClass = fundoMarfim ? "bg-marfim" : "";
+
+        return `
+          <div class="wine-card flex gap-4 md:gap-6 py-4 border-b border-gray-200/50 group ${bgClass}">
             <div onclick="abrirDetalheVinho('${v.id}')" class="w-16 md:w-20 h-28 md:h-32 bg-transparent flex-shrink-0 flex items-center justify-center mix-blend-multiply cursor-pointer" title="Ver em detalhe">
-              <img src="${v.img}" alt="${v.nome}" class="h-full object-cover rounded-sm shadow-sm transition-transform group-hover:scale-105" />
+              <img src="${imgSrc}" onerror="this.onerror=null; this.src='${FALLBACK_IMG}';" alt="${v.nome}" class="h-full object-contain rounded-sm transition-transform group-hover:scale-105" />
             </div>
             <div class="flex flex-col justify-between flex-1 py-1">
               <div>
@@ -962,12 +989,56 @@
               </div>
             </div>
           </div>`;
+      }
+
+      function buscarGlobal(termo) {
+        const termoFormatado = termo
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .trim();
+        const container = document.getElementById("grid-bodegas");
+
+        if (termoFormatado === "") {
+          renderGridBodegas();
+          return;
+        }
+
+        const vinhosFiltrados = ordenarPorDisponibilidade(
+          catalogoVinhos.filter((v) => {
+            const nome = (v.nome || "")
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "");
+            const uva = (v.uva || "")
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "");
+            const bodega = (v.bodega || "")
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "");
+            return (
+              nome.includes(termoFormatado) ||
+              uva.includes(termoFormatado) ||
+              bodega.includes(termoFormatado)
+            );
+          }),
+        );
+
+        let html = `<div class="col-span-2 md:col-span-4 w-full flex flex-col gap-0">`;
+
+        if (vinhosFiltrados.length === 0) {
+          html += `<p class="text-center text-gray-500 text-sm mt-8 pb-10">Nenhum vinho encontrado para "${termo}".</p>`;
+        } else {
+          vinhosFiltrados.forEach((v) => {
+            html += gerarCardVinhoHTML(v, true, true);
           });
         }
 
         html += `</div>`;
         container.innerHTML = html;
-        setCurrency(currentCurrency); // Atualiza os preços para a moeda selecionada
+        setCurrency(currentCurrency);
       }
 
       function abrirVinhosBodega(nomeBodega) {
@@ -1005,8 +1076,10 @@
 
         document.getElementById("secao-bodegas").classList.add("hidden");
         document.getElementById("secao-combos").classList.remove("hidden");
+        document.getElementById("titulo-bodega-ativa").innerText = "Combos";
 
         paginaAnterior = "explicacao";
+        setCurrency(currentCurrency);
       }
 
       function voltarDaLoja() {
@@ -1040,8 +1113,10 @@
               .replace(/-+/g, "-");
           }
 
+          const bodEscapado = bod.replace(/'/g, "\\'");
+
           html += `
-            <button data-nome="${bod.toLowerCase()}" onclick="abrirVinhosBodega('${bod}')" class="btn-bodega bg-white border border-gray-200 rounded-sm aspect-square flex flex-col items-center justify-center p-3 hover:border-bordo transition-colors shadow-sm relative overflow-hidden group cursor-pointer">
+            <button data-nome="${bod.toLowerCase()}" onclick="abrirVinhosBodega('${bodEscapado}')" class="btn-bodega bg-white border border-gray-200 rounded-sm aspect-square flex flex-col items-center justify-center p-3 hover:border-bordo transition-colors shadow-sm relative overflow-hidden group cursor-pointer">
                 <img src="logos/${nomeArquivo}.png" alt="${bod}" class="w-full h-full object-contain mix-blend-multiply" 
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
                 <span style="display:none;" class="font-serif text-[11px] md:text-sm font-bold text-escuro text-center group-hover:text-bordo transition-colors leading-tight">
@@ -1060,90 +1135,17 @@
 
       function renderVinhos(nomeBodega, isAltaGama = false) {
         const container = document.getElementById("wine-list");
-        const vinhos = isAltaGama
-          ? catalogoVinhos.filter((v) => v.altaGama)
-          : catalogoVinhos.filter(
-              (v) => v.bodega === nomeBodega && !v.altaGama,
-            );
-            vinhos.sort((a, b) => {
-  const dispA = (a.ativo !== false && a.emEstoque !== false && Number(a.brl ?? 0) > 0) ? 1 : 0;
-  const dispB = (b.ativo !== false && b.emEstoque !== false && Number(b.brl ?? 0) > 0) ? 1 : 0;
-  return dispB - dispA;
-});
+        const vinhos = ordenarPorDisponibilidade(
+          isAltaGama
+            ? catalogoVinhos.filter((v) => v.altaGama)
+            : catalogoVinhos.filter(
+                (v) => v.bodega === nomeBodega && !v.altaGama,
+              ),
+        );
 
         let html = "";
         vinhos.forEach((v) => {
-          let qty = cartState[v.id] || 0;
-          let subtituloBodega = isAltaGama
-            ? `<p class="text-[10px] font-semibold text-dourado uppercase tracking-widest">${v.bodega}</p>`
-            : "";
-
-          let nomeMaiusculo = v.nome.toUpperCase();
-          let textoHarmonizacao = "";
-
-          if (nomeMaiusculo.includes("MALBEC")) {
-            textoHarmonizacao = "🥩 Ideal para Parrilla e carnes vermelhas";
-          } else if (nomeMaiusculo.includes("CABERNET FRANC")) {
-            textoHarmonizacao = "🍷 Ótimo com carnes magras e risotos";
-          } else if (nomeMaiusculo.includes("CABERNET SAUVIGNON")) {
-            textoHarmonizacao =
-              "🧀 Perfeito para carnes gordurosas e queijos fortes";
-          } else if (nomeMaiusculo.includes("MERLOT")) {
-            textoHarmonizacao =
-              "🍝 Excelente com massas recheadas e aves brancas";
-          } else if (nomeMaiusculo.includes("SYRAH")) {
-            textoHarmonizacao = "🥓 Acompanha bem churrasco e embutidos";
-          } else if (nomeMaiusculo.includes("PINOT NOIR")) {
-            textoHarmonizacao =
-              "🍣 Harmoniza com salmão e pratos com cogumelos";
-          } else if (
-            nomeMaiusculo.includes("TORRONTÉS") ||
-            nomeMaiusculo.includes("TORRONTES")
-          ) {
-            textoHarmonizacao =
-              "🥟 Ideal para empanadas picantes e comida asiática";
-          } else if (nomeMaiusculo.includes("CHARDONNAY")) {
-            textoHarmonizacao =
-              "🍤 Ótimo com peixes encorpados e molhos brancos";
-          } else if (v.harmonizacao) {
-            textoHarmonizacao = v.harmonizacao;
-          }
-
-          let tagHarmonizacao = textoHarmonizacao
-            ? `<p class="text-[11px] italic text-gray-500 mt-1 font-light tracking-wide">${textoHarmonizacao}</p>`
-            : "";
-
-          let controleEstoque =
-            v.ativo !== false
-              ? `
-        <div class="flex items-center gap-3 md:gap-4">
-          <button onclick="updateQty('${v.id}', -1)" class="text-gray-400 hover:text-bordo font-light text-xl transition-colors cursor-pointer">−</button>
-          <span id="qty-${v.id}" class="text-sm md:text-base font-semibold w-4 text-center text-escuro">${qty}</span>
-          <button onclick="updateQty('${v.id}', 1)" class="text-gray-400 hover:text-bordo font-light text-xl transition-colors cursor-pointer">+</button>
-        </div>`
-              : `<span class="text-xs font-semibold text-red-700 uppercase tracking-wider">Sin stock</span>`;
-
-          html += `
-      <div class="wine-card flex gap-4 md:gap-6 py-4 border-b border-gray-200/50 group">
-        <div onclick="abrirDetalheVinho('${v.id}')" class="w-16 md:w-20 h-28 md:h-32 bg-transparent flex-shrink-0 flex items-center justify-center mix-blend-multiply cursor-pointer" title="Ver em detalhe">
-          <img src="${v.img}" alt="${v.nome}" class="h-full object-cover rounded-sm shadow-sm transition-transform group-hover:scale-105" />
-        </div>
-        <div class="flex flex-col justify-between flex-1 py-1">
-          <div>
-            ${subtituloBodega}
-            <h3 onclick="abrirDetalheVinho('${v.id}')" class="font-serif text-lg md:text-xl font-bold text-escuro leading-tight mt-1 cursor-pointer hover:text-bordo transition-colors">${v.nome}</h3>
-            ${tagHarmonizacao}
-          </div>
-          <div class="flex justify-between items-end mt-4">
-            <p class="font-sans font-medium text-escuro text-base md:text-lg price-tag" data-brl="${v.brl.toFixed(
-              2,
-            )}" data-ars="${v.ars.toFixed(2)}">
-              ${formatPrice(v.brl, "BRL")}
-            </p>
-            ${controleEstoque}
-          </div>
-        </div>
-      </div>`;
+          html += gerarCardVinhoHTML(v, isAltaGama, false);
         });
         container.innerHTML = html;
         setCurrency(currentCurrency);
@@ -1168,12 +1170,12 @@
           btnBrl.className = activeClass;
           btnArs.className = inactiveClass;
           const prot = document.getElementById("price-prot");
-          if (prot) prot.innerText = "R$ 12,00";
+          if (prot) prot.innerText = "+ R$ 12,00 / caixa";
         } else {
           btnArs.className = activeClass;
           btnBrl.className = inactiveClass;
           const prot = document.getElementById("price-prot");
-          if (prot) prot.innerText = "AR$ 2.400,00";
+          if (prot) prot.innerText = "+ AR$ 2.400,00 / caixa";
         }
 
         document.querySelectorAll(".price-tag").forEach((tag) => {
@@ -1181,7 +1183,9 @@
             currency === "BRL"
               ? tag.getAttribute("data-brl")
               : tag.getAttribute("data-ars");
-          tag.innerText = formatPrice(price, currency);
+          if (price !== null) {
+            tag.innerText = formatPrice(price, currency);
+          }
         });
 
         if (typeof totalGarrafas !== "undefined" && totalGarrafas > 0) {
@@ -1196,7 +1200,6 @@
         cartState[id] = newQty;
         totalGarrafas += diff;
 
-        // Atualiza a quantidade na tela da loja e na busca global
         const qtyElements = document.querySelectorAll("#qty-" + id);
         qtyElements.forEach((el) => (el.innerText = newQty));
 
@@ -1218,9 +1221,11 @@
           let totalValue = 0;
           for (let [id, qty] of Object.entries(cartState)) {
             if (qty > 0) {
-              if (id.startsWith("combo")) {
+              if (COMBOS_INFO[id]) {
+                const combo = COMBOS_INFO[id];
                 totalValue +=
-                  (qty / 6) * (currentCurrency === "BRL" ? 390.0 : 105000.0);
+                  (qty / 6) *
+                  (currentCurrency === "BRL" ? combo.brl : combo.ars);
               } else {
                 let vinho = catalogoVinhos.find((v) => v.id === id);
                 if (vinho) {
@@ -1273,41 +1278,43 @@
         }
       }
 
-     
-function enviarWhatsApp() {
-    const numeroTel = "5491132533990";
-    const checkboxProt = document.getElementById("prot-voo");
-    const hasProt = checkboxProt ? checkboxProt.checked : false;
+      function enviarWhatsApp() {
+        const numeroTel = "5491132533990";
+        const checkboxProt = document.getElementById("prot-voo");
+        const hasProt = checkboxProt ? checkboxProt.checked : false;
 
-    const numCaixas = Math.ceil(totalGarrafas / 6);
+        const numCaixas = Math.ceil(totalGarrafas / 6);
 
-    let resumo = "";
-    let total = 0;
+        let resumo = "";
+        let total = 0;
 
-    for (let [id, qty] of Object.entries(cartState)) {
-        if (qty > 0) {
-            if (id.startsWith("combo")) {
-                resumo += `\n- ${qty / 6}x Caixa(s) Combo Fechado`;
-                total += (qty / 6) * (currentCurrency === "BRL" ? 390 : 105000);
+        for (let [id, qty] of Object.entries(cartState)) {
+          if (qty > 0) {
+            if (COMBOS_INFO[id]) {
+              const combo = COMBOS_INFO[id];
+              resumo += `\n- ${qty / 6}x Caixa(s) ${combo.nome}`;
+              total +=
+                (qty / 6) * (currentCurrency === "BRL" ? combo.brl : combo.ars);
             } else {
-                let vinho = catalogoVinhos.find(v => v.id === id);
+              let vinho = catalogoVinhos.find((v) => v.id === id);
 
-                if (vinho) {
-                    resumo += `\n- ${qty}x ${vinho.bodega} ${vinho.nome}`;
-                    total += qty * (currentCurrency === "BRL" ? vinho.brl : vinho.ars);
-                }
+              if (vinho) {
+                resumo += `\n- ${qty}x ${vinho.bodega} ${vinho.nome}`;
+                total +=
+                  qty * (currentCurrency === "BRL" ? vinho.brl : vinho.ars);
+              }
             }
+          }
         }
-    }
 
-    let txtProtecao = "";
+        let txtProtecao = "";
 
-    if (hasProt && totalGarrafas >= 6) {
-        txtProtecao = `\n🛡️ Incluir Proteção de Voo (${numCaixas} caixa(s))`;
-        total += numCaixas * (currentCurrency === "BRL" ? 12 : 2400);
-    }
+        if (hasProt && totalGarrafas >= 6) {
+          txtProtecao = `\n🛡️ Incluir Proteção de Voo (${numCaixas} caixa(s))`;
+          total += numCaixas * (currentCurrency === "BRL" ? 12 : 2400);
+        }
 
-    const msg = `🍷 Olá, 3J's Wines!
+        const msg = `🍷 Olá, 3J's Wines!
 
 Gostaria de solicitar minha seleção:
 📦 Volume: ${totalGarrafas} garrafas (${numCaixas} caixa(s))
@@ -1318,19 +1325,11 @@ Gostaria de solicitar minha seleção:
 
 Aguardo contato para finalizar o pagamento.`;
 
-    const url = `https://api.whatsapp.com/send?phone=${numeroTel}&text=${encodeURIComponent(msg)}`;
+        const url = `https://api.whatsapp.com/send?phone=${numeroTel}&text=${encodeURIComponent(
+          msg,
+        )}`;
 
-    // Abre o WhatsApp diretamente, sem redirecionar a página atual
-    window.open(url, "_blank");
-}
-
-
-      function fecharGuiaHarmonizacao() {
-        const guia = document.getElementById("view-guia-harmonizacao");
-        if (guia) {
-          guia.classList.remove("flex");
-          guia.classList.add("hidden");
-        }
+        window.open(url, "_blank");
       }
 
       let vinhoAtualId = null;
@@ -1341,52 +1340,27 @@ Aguardo contato para finalizar o pagamento.`;
 
         vinhoAtualId = vinho.id;
 
-        document.getElementById("detalhe-img").src = vinho.img;
+        document.getElementById("detalhe-img").src = obterImagemSegura(
+          vinho.img,
+        );
         document.getElementById("detalhe-bodega").innerText = vinho.bodega;
         document.getElementById("detalhe-nome").innerText = vinho.nome;
 
-        let nomeMaiusculo = vinho.nome.toUpperCase();
-        let textoHarmonizacao = "";
-
-        if (nomeMaiusculo.includes("MALBEC")) {
-          textoHarmonizacao = "🥩 Ideal para Parrilla e carnes vermelhas";
-        } else if (nomeMaiusculo.includes("CABERNET FRANC")) {
-          textoHarmonizacao = "🍷 Ótimo com carnes magras e risotos";
-        } else if (nomeMaiusculo.includes("CABERNET SAUVIGNON")) {
-          textoHarmonizacao =
-            "🧀 Perfeito para carnes gordurosas e queijos fortes";
-        } else if (nomeMaiusculo.includes("MERLOT")) {
-          textoHarmonizacao =
-            "🍝 Excelente com massas recheadas e aves brancas";
-        } else if (nomeMaiusculo.includes("SYRAH")) {
-          textoHarmonizacao = "🥓 Acompanha bem churrasco e embutidos";
-        } else if (nomeMaiusculo.includes("PINOT NOIR")) {
-          textoHarmonizacao = "🍣 Harmoniza com salmão e pratos com cogumelos";
-        } else if (
-          nomeMaiusculo.includes("TORRONTÉS") ||
-          nomeMaiusculo.includes("TORRONTES")
-        ) {
-          textoHarmonizacao =
-            "🥟 Ideal para empanadas picantes e comida asiática";
-        } else if (nomeMaiusculo.includes("CHARDONNAY")) {
-          textoHarmonizacao = "🍤 Ótimo com peixes encorpados e molhos brancos";
-        } else if (vinho.harmonizacao) {
-          textoHarmonizacao = vinho.harmonizacao;
-        } else {
-          textoHarmonizacao =
-            "Seleção especial de Mendoza ideal para harmonizar com momentos inesquecíveis.";
-        }
+        const textoHarmonizacao =
+          obterTextoHarmonizacao(vinho) ||
+          "Seleção especial de Mendoza ideal para harmonizar com momentos inesquecíveis.";
 
         document.getElementById("detalhe-harmonizacao").innerText =
           textoHarmonizacao;
 
-        const precoFormatado = formatPrice(
+        const precoEl = document.getElementById("detalhe-preco");
+        precoEl.setAttribute("data-brl", vinho.brl.toFixed(2));
+        precoEl.setAttribute("data-ars", vinho.ars.toFixed(2));
+        precoEl.innerText = formatPrice(
           currentCurrency === "BRL" ? vinho.brl : vinho.ars,
           currentCurrency,
         );
-        document.getElementById("detalhe-preco").innerText = precoFormatado;
 
-        // Atualiza o contador de quantidade no pop-up com base no estado atual do carrinho
         let qtdAtual = cartState[vinho.id] || 0;
         document.getElementById("detalhe-qty").innerText = qtdAtual;
 
@@ -1443,7 +1417,7 @@ Aguardo contato para finalizar o pagamento.`;
         updateCartBar();
       }
 
-      // --- VERIFICAÇÃO DE IDADE (Proteção de vooIL POP-UP) ---
+      // --- VERIFICAÇÃO DE IDADE ---
       function tentarEntrar() {
         const modalIdade = document.getElementById("modal-idade");
         modalIdade.classList.remove("hidden");
@@ -1501,7 +1475,9 @@ Aguardo contato para finalizar o pagamento.`;
             alcoólicas, você precisa ser maior de idade.
           </p>
 
-          <div class="flex flex-col gap-2.5 w-[80%] mx-auto mt-2 relative z-30 pointer-events-auto">
+          <div
+            class="flex flex-col gap-2.5 w-[80%] mx-auto mt-2 relative z-30 pointer-events-auto"
+          >
             <button
               onclick="confirmarIdade(true)"
               ontouchend="confirmarIdade(true); event.preventDefault();"
@@ -1557,7 +1533,7 @@ Aguardo contato para finalizar o pagamento.`;
       </span>
     </a>
 
-    <!-- COPYRIGHT GLOBAL (ALTURA FIXA PARA ENCAIXE PERFEITO) -->
+    <!-- COPYRIGHT GLOBAL -->
     <div
       class="fixed bottom-0 left-0 w-full bg-marfim border-t border-gray-300 h-10 flex items-center justify-center z-[90] shadow-[0_-4px_10px_rgba(0,0,0,0.03)]"
     >
