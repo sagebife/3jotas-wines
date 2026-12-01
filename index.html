@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="google-site-verification"
+      content="e-4EX1uoFNcJGKXCosRLTlYx89nTB1qXcydQ4tXVFxs"
+    />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="logo.png" />
     <title>3J's Wines - Buenos Aires</title>
@@ -380,7 +384,10 @@
         ></div>
       </section>
 
-      <section id="secao-combos" class="hidden max-w-5xl mx-auto px-4 md:px-6 pt-4">
+      <section
+        id="secao-combos"
+        class="hidden max-w-5xl mx-auto px-4 md:px-6 pt-4"
+      >
         <div class="flex items-center gap-4 mb-6">
           <div class="h-px bg-gray-300 flex-1"></div>
           <h2
@@ -398,12 +405,19 @@
           >
             <img
               src="combo-1.png"
-              onerror="this.onerror=null;this.src='logo.png';"
+              onerror="
+                this.onerror = null;
+                this.src = 'logo.png';
+              "
               alt="Combo Ícones de Luján"
               class="w-full h-auto object-cover block"
             />
-            <div class="p-4 bg-[#F6F1E7] border-t border-gray-200/70 text-center">
-              <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+            <div
+              class="p-4 bg-[#F6F1E7] border-t border-gray-200/70 text-center"
+            >
+              <p
+                class="text-[10px] font-bold text-gray-500 uppercase tracking-widest"
+              >
                 Caixa Fechada (6 un.)
               </p>
               <p
@@ -428,12 +442,19 @@
           >
             <img
               src="combo-2.png"
-              onerror="this.onerror=null;this.src='logo.png';"
+              onerror="
+                this.onerror = null;
+                this.src = 'logo.png';
+              "
               alt="Combo Terroir & Elegância"
               class="w-full h-auto object-cover block"
             />
-            <div class="p-4 bg-[#F6F1E7] border-t border-gray-200/70 text-center">
-              <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+            <div
+              class="p-4 bg-[#F6F1E7] border-t border-gray-200/70 text-center"
+            >
+              <p
+                class="text-[10px] font-bold text-gray-500 uppercase tracking-widest"
+              >
                 Caixa Fechada (6 un.)
               </p>
               <p
@@ -458,12 +479,19 @@
           >
             <img
               src="combo-3.png"
-              onerror="this.onerror=null;this.src='logo.png';"
+              onerror="
+                this.onerror = null;
+                this.src = 'logo.png';
+              "
               alt="Combo Adega Completa 3J's"
               class="w-full h-auto object-cover block"
             />
-            <div class="p-4 bg-[#F6F1E7] border-t border-gray-200/70 text-center">
-              <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+            <div
+              class="p-4 bg-[#F6F1E7] border-t border-gray-200/70 text-center"
+            >
+              <p
+                class="text-[10px] font-bold text-gray-500 uppercase tracking-widest"
+              >
                 Caixa Fechada (6 un.)
               </p>
               <p
@@ -1451,10 +1479,10 @@ Aguardo contato para finalizar o pagamento.`;
         }
       }
       function pedirComboDireto(nomeCombo, valorBrl, valorArs) {
-  const numeroTel = "5491132533990";
-  const valor = currentCurrency === "BRL" ? valorBrl : valorArs;
+        const numeroTel = "5491132533990";
+        const valor = currentCurrency === "BRL" ? valorBrl : valorArs;
 
-  const msg = `🍷 Olá, 3J's Wines!
+        const msg = `🍷 Olá, 3J's Wines!
 
 Quero esse combo: *${nomeCombo}*
 📦 Volume: 1 caixa fechada (6 garrafas)
@@ -1463,9 +1491,9 @@ Quero esse combo: *${nomeCombo}*
 
 Aguardo contato para confirmar a entrega no hotel e finalizar o pagamento via Pix.`;
 
-  const url = `https://api.whatsapp.com/send?phone=${numeroTel}&text=${encodeURIComponent(msg)}`;
-  window.open(url, "_blank");
-}
+        const url = `https://api.whatsapp.com/send?phone=${numeroTel}&text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank");
+      }
     </script>
 
     <!-- POP-UP DE VERIFICAÇÃO DE IDADE (BARRIL) -->
