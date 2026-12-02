@@ -11,7 +11,70 @@
     />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="logo.png" />
-    <title>3J's Wines - Buenos Aires</title>
+    <title>Comprar Vinhos Argentinos em Buenos Aires | 3J's Wines</title>
+    <meta
+      name="description"
+      content="Compre vinhos argentinos em Buenos Aires com atendimento em português, orientação personalizada e entrega no seu hotel. Encontre Malbecs e rótulos especiais."
+    />
+    <link rel="canonical" href="https://3jotas-wines.vercel.app/" />
+
+    <meta
+      property="og:title"
+      content="Comprar Vinhos Argentinos em Buenos Aires | 3J's Wines"
+    />
+    <meta
+      property="og:description"
+      content="Compre vinhos argentinos em Buenos Aires com atendimento em português, orientação personalizada e entrega no seu hotel. Encontre Malbecs e rótulos especiais."
+    />
+    <meta
+      property="og:image"
+      content="https://3jotas-wines.vercel.app/logo.png"
+    />
+    <meta property="og:url" content="https://3jotas-wines.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "3J's Wines",
+            "url": "https://3jotas-wines.vercel.app/",
+            "logo": "https://3jotas-wines.vercel.app/logo.png",
+            "areaServed": {
+              "@type": "City",
+              "name": "Buenos Aires",
+              "containedInPlace": {
+                "@type": "Country",
+                "name": "Argentina"
+              }
+            },
+            "knowsLanguage": ["pt-BR"]
+          },
+          {
+            "@type": "Service",
+            "name": "Concierge de vinhos argentinos em Buenos Aires",
+            "serviceType": "Curadoria e entrega de vinhos argentinos na recepção de hotéis",
+            "provider": {
+              "@type": "Organization",
+              "name": "3J's Wines",
+              "url": "https://3jotas-wines.vercel.app/"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Buenos Aires",
+              "containedInPlace": {
+                "@type": "Country",
+                "name": "Argentina"
+              }
+            },
+            "availableLanguage": ["pt-BR"]
+          }
+        ]
+      }
+    </script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Supabase JS Client -->
@@ -73,6 +136,12 @@
           class="w-full max-w-lg h-auto object-contain object-top"
         />
       </div>
+      <h1
+        class="font-serif text-base sm:text-lg text-escuro leading-snug max-w-md mx-auto mt-3 mb-2"
+      >
+        Vinhos argentinos em Buenos Aires, com atendimento personalizado em
+        português.
+      </h1>
 
       <!-- Conteúdo Central da Capa -->
       <div
