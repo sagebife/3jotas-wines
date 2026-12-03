@@ -4,5 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/gerar-catalogo-seo.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
   }
 }
