@@ -24,7 +24,15 @@ const ROOT_FILES = [
   "image_8.png",
 ];
 
-const ROOT_DIRS = ["logos"];
+const LOGO_IMAGE_EXTENSIONS = new Set([
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".avif",
+  ".svg",
+  ".gif",
+]);
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -86,6 +94,30 @@ async function fetchVinhosAtivos() {
   });
 }
 
+function copyLogosImagesOnly() {
+  const srcLogosDir = path.join(ROOT_DIR, "logos");
+  const destLogosDir = path.join(DIST_DIR, "logos");
+
+  fs.rmSync(destLogosDir, { recursive: true, force: true });
+  fs.mkdirSync(destLogosDir, { recursive: true });
+
+  if (!fs.existsSync(srcLogosDir) || !fs.statSync(srcLogosDir).isDirectory()) {
+    return;
+  }
+
+  const entries = fs.readdirSync(srcLogosDir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    const ext = path.extname(entry.name).toLowerCase();
+    if (!LOGO_IMAGE_EXTENSIONS.has(ext)) continue;
+
+    fs.copyFileSync(
+      path.join(srcLogosDir, entry.name),
+      path.join(destLogosDir, entry.name),
+    );
+  }
+}
+
 function copyStaticAssets() {
   fs.mkdirSync(DIST_DIR, { recursive: true });
 
@@ -96,12 +128,7 @@ function copyStaticAssets() {
     }
   }
 
-  for (const dir of ROOT_DIRS) {
-    const srcDir = path.join(ROOT_DIR, dir);
-    if (fs.existsSync(srcDir) && fs.statSync(srcDir).isDirectory()) {
-      fs.cpSync(srcDir, path.join(DIST_DIR, dir), { recursive: true });
-    }
-  }
+  copyLogosImagesOnly();
 }
 
 function buildCatalogHtml(vinhos) {
