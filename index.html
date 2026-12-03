@@ -123,7 +123,7 @@
     <!-- TELA 1: CAPA (Splash Screen) -->
     <div
       id="view-splash"
-      class="w-full h-[100vh] flex flex-col items-center justify-between py-6 px-6 text-center relative overflow-hidden bg-marfim"
+      class="w-full h-[100vh] flex flex-col items-center justify-start pt-14 sm:pt-16 pb-6 px-6 text-center relative overflow-hidden bg-marfim"
       style="height: 100vh; height: 100dvh"
     >
       <!-- Parreira decorativa no topo -->
@@ -136,31 +136,31 @@
           class="w-full max-w-lg h-auto object-contain object-top"
         />
       </div>
-      <h1
-        class="font-serif text-base sm:text-lg text-escuro leading-snug max-w-md mx-auto mt-3 mb-2"
-      >
-        Vinhos argentinos em Buenos Aires, com atendimento personalizado em
-        português.
-      </h1>
 
       <!-- Conteúdo Central da Capa -->
       <div
-        class="flex flex-col items-center justify-center z-20 my-auto max-w-lg w-full"
+        class="flex flex-col items-center justify-center z-20 max-w-lg w-full"
       >
         <img
           src="logo.png"
           alt="3J's Wines Logo"
-          class="w-60 md:w-80 mb-5 object-contain"
+          class="w-48 sm:w-56 md:w-72 mb-2 object-contain"
         />
-        <h1
-          class="font-serif italic text-2xl md:text-4xl text-escuro mb-4 leading-tight"
+        <p
+          class="font-serif italic text-2xl md:text-4xl text-escuro mb-2 leading-tight"
         >
           Sua adega particular <br />em Buenos Aires.
+        </p>
+        <h1
+          class="font-serif text-sm sm:text-base text-escuro/90 leading-snug max-w-sm mx-auto mb-3"
+        >
+          Vinhos argentinos em Buenos Aires, com atendimento personalizado em
+          português.
         </h1>
 
         <!-- Destaques rápidos (tudo na mesma linha, sem borda) -->
         <div
-          class="flex items-center justify-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-xs font-semibold text-bordo uppercase tracking-tight sm:tracking-wider mb-7 whitespace-nowrap"
+          class="flex items-center justify-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-xs font-semibold text-bordo uppercase tracking-tight sm:tracking-wider mb-5 whitespace-nowrap"
         >
           <span>+350 Rótulos</span>
           <span class="text-dourado">•</span>
