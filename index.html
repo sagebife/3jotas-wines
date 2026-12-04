@@ -144,15 +144,15 @@
         <img
           src="logo.png"
           alt="3J's Wines Logo"
-          class="w-52 sm:w-64 md:w-72 mt-10 sm:mt-12 -mb-6 sm:-mb-8 object-contain relative z-10 pointer-events-none"
+          class="w-56 sm:w-64 md:w-72 mb-4 object-contain"
         />
         <p
-          class="font-serif italic text-3xl sm:text-4xl md:text-5xl text-escuro mb-2.5 leading-tight relative z-20"
+          class="font-serif italic text-3xl sm:text-4xl md:text-5xl text-escuro mb-3 leading-tight"
         >
           Sua adega particular <br />em Buenos Aires.
         </p>
         <h1
-          class="font-serif text-base sm:text-lg text-escuro/90 leading-relaxed max-w-md mx-auto mb-4"
+          class="font-serif text-base sm:text-lg text-escuro/90 leading-relaxed max-w-md mx-auto mb-5"
         >
           Vinhos argentinos em Buenos Aires, com atendimento personalizado em
           português.
@@ -160,7 +160,7 @@
 
         <!-- Destaques rápidos (tudo na mesma linha, sem borda) -->
         <div
-          class="flex items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold text-bordo uppercase tracking-tight sm:tracking-wider mb-6 whitespace-nowrap"
+          class="flex items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold text-bordo uppercase tracking-tight sm:tracking-wider mb-7 whitespace-nowrap"
         >
           <span>+350 Rótulos</span>
           <span class="text-dourado">•</span>
@@ -1316,6 +1316,10 @@
         const qtyElements = document.querySelectorAll("#qty-" + id);
         qtyElements.forEach((el) => (el.innerText = newQty));
 
+        if (totalGarrafas > 0 && typeof esconderPopupConcierge === "function") {
+          esconderPopupConcierge();
+        }
+
         updateCartBar();
       }
 
@@ -1532,6 +1536,9 @@ Aguardo contato para finalizar o pagamento.`;
 
       // --- VERIFICAÇÃO DE IDADE ---
       function tentarEntrar() {
+        if (typeof esconderPopupConcierge === "function") {
+          esconderPopupConcierge();
+        }
         const modalIdade = document.getElementById("modal-idade");
         modalIdade.classList.remove("hidden");
         modalIdade.classList.add("flex");
@@ -1565,7 +1572,143 @@ Aguardo contato para confirmar a entrega no hotel e finalizar o pagamento via Pi
         const url = `https://api.whatsapp.com/send?phone=${numeroTel}&text=${encodeURIComponent(msg)}`;
         window.open(url, "_blank");
       }
+
+      // --- POP-UP DISCRETO DE ATENDIMENTO PERSONALIZADO ---
+      const CONCIERGE_POPUP_STORAGE_KEY = "3js_concierge_popup_until";
+      const CONCIERGE_POPUP_DELAY_MS = 15000;
+      const CONCIERGE_POPUP_HIDE_DAYS = 4;
+      let conciergePopupTimer = null;
+
+      function lerBloqueioConcierge() {
+        try {
+          const raw = localStorage.getItem(CONCIERGE_POPUP_STORAGE_KEY);
+          const ate = Number(raw || 0);
+          return Number.isFinite(ate) && ate > Date.now();
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      function salvarBloqueioConcierge() {
+        try {
+          const ate =
+            Date.now() + CONCIERGE_POPUP_HIDE_DAYS * 24 * 60 * 60 * 1000;
+          localStorage.setItem(CONCIERGE_POPUP_STORAGE_KEY, String(ate));
+        } catch (_err) {
+          // Ignora bloqueio de armazenamento em modo privado
+        }
+      }
+
+      function modalIdadeEstaAberto() {
+        const modalIdade = document.getElementById("modal-idade");
+        return Boolean(modalIdade && !modalIdade.classList.contains("hidden"));
+      }
+
+      function carrinhoEstaAtivo() {
+        const cartBar = document.getElementById("cart-bar");
+        const barVisivel = Boolean(
+          cartBar && !cartBar.classList.contains("hidden"),
+        );
+        return (
+          (typeof totalGarrafas === "number" && totalGarrafas > 0) || barVisivel
+        );
+      }
+
+      function esconderPopupConcierge() {
+        const popup = document.getElementById("popup-concierge-duvida");
+        if (popup) {
+          popup.classList.add("hidden");
+        }
+      }
+
+      function fecharPopupConcierge() {
+        if (conciergePopupTimer) {
+          clearTimeout(conciergePopupTimer);
+          conciergePopupTimer = null;
+        }
+        salvarBloqueioConcierge();
+        esconderPopupConcierge();
+      }
+
+      function abrirWhatsAppConcierge(event) {
+        if (event) event.preventDefault();
+        const numeroTel = "5491132533990";
+        const msg =
+          "🍷 Olá, 3J's Wines! Estou em dúvida sobre qual vinho escolher para minha viagem em Buenos Aires e gostaria de atendimento personalizado em português.";
+        const url = `https://api.whatsapp.com/send?phone=${numeroTel}&text=${encodeURIComponent(msg)}`;
+        fecharPopupConcierge();
+        window.open(url, "_blank");
+      }
+
+      function tentarExibirPopupConcierge() {
+        const popup = document.getElementById("popup-concierge-duvida");
+        if (!popup) return;
+
+        if (lerBloqueioConcierge()) {
+          esconderPopupConcierge();
+          return;
+        }
+
+        if (modalIdadeEstaAberto() || carrinhoEstaAtivo()) {
+          esconderPopupConcierge();
+          conciergePopupTimer = setTimeout(tentarExibirPopupConcierge, 4000);
+          return;
+        }
+
+        popup.classList.remove("hidden");
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        if (lerBloqueioConcierge()) return;
+        conciergePopupTimer = setTimeout(
+          tentarExibirPopupConcierge,
+          CONCIERGE_POPUP_DELAY_MS,
+        );
+      });
     </script>
+
+    <!-- POP-UP DISCRETO DE ATENDIMENTO PERSONALIZADO -->
+    <aside
+      id="popup-concierge-duvida"
+      role="region"
+      aria-label="Atendimento personalizado 3J's Wines"
+      class="hidden fixed bottom-12 md:bottom-14 left-4 md:left-6 z-[75] w-[calc(100vw-2rem)] max-w-xs sm:max-w-sm bg-marfim border border-dourado/50 rounded-sm shadow-[0_8px_24px_rgba(44,30,22,0.18)] p-4 text-left"
+    >
+      <button
+        type="button"
+        onclick="fecharPopupConcierge()"
+        aria-label="Fechar aviso de atendimento"
+        class="absolute top-2.5 right-2.5 text-gray-400 hover:text-escuro text-base leading-none font-semibold px-1.5 py-0.5 cursor-pointer transition-colors"
+      >
+        &times;
+      </button>
+
+      <p
+        class="text-[10px] font-bold text-dourado uppercase tracking-[0.18em] mb-1 pr-5"
+      >
+        3J's Wines
+      </p>
+      <h2
+        class="font-serif text-base sm:text-lg font-bold text-escuro leading-snug mb-1.5 pr-5"
+      >
+        Está em dúvida sobre qual vinho escolher?
+      </h2>
+      <p class="text-xs text-gray-700 leading-relaxed mb-1.5">
+        Conte o que você procura. Nós ajudamos você a encontrar o vinho ideal
+        para sua viagem.
+      </p>
+      <p class="text-[11px] text-gray-600 leading-relaxed mb-3.5">
+        Atendimento personalizado em português, por mensagem, áudio ou ligação.
+      </p>
+
+      <button
+        type="button"
+        onclick="abrirWhatsAppConcierge(event)"
+        class="w-full bg-bordo hover:bg-escuro text-marfim py-2.5 px-4 rounded-sm text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer shadow-sm"
+      >
+        Conversar pelo WhatsApp
+      </button>
+    </aside>
 
     <!-- POP-UP DE VERIFICAÇÃO DE IDADE (BARRIL) -->
     <div
